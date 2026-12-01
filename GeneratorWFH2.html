@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>&nbsp;</title>
+  <style>
+    :root {
+      --bg-app: #eef2f6;
+      --panel-bg: #ffffff;
+      --border: #cbd5e1;
+      --primary: #7f1d1d;
+      --primary-hover: #991b1b;
+      --accent: #1e3a8a;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .app-header h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .app-header span {
+      font-size: 0.78rem;
+      opacity: 0.92;
+      display: block;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: #7f1d1d;
+    }
+
+    .btn-white:hover {
+      background: #f8fafc;
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 20px;
+      padding: 20px;
+      max-width: 1680px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1180px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      height: fit-content;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-box {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-box h2 {
+      margin: 0 0 10px 0;
+      font-size: 0.85rem;
+      color: #7f1d1d;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.79rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    textarea {
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .rhk-row-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      align-items: center;
+    }
+
+    .rhk-row-actions select {
+      flex: 1;
+      font-size: 0.78rem;
+      padding: 5px 8px;
+    }
+
+    .photo-list-admin {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .photo-admin-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px;
+    }
+
+    .photo-admin-item img {
+      width: 48px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .photo-admin-item input {
+      flex: 1;
+      font-size: 0.78rem;
+      padding: 5px 7px;
+    }
+
+    /* Area Pratinjau Dokumen */
+    .preview-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+      padding-bottom: 40px;
+    }
+
+    /* Halaman 1: A4 LANDSCAPE (297mm x 210mm) */
+    .doc-page-landscape {
+      width: 297mm;
+      min-height: 210mm;
+      background: #ffffff;
+      padding: 15mm 18mm 15mm 18mm;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.35;
+    }
+
+    /* Halaman 2 & 3: A4 PORTRAIT (210mm x 297mm) */
+    .doc-page-portrait {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      padding: 20mm 24mm 20mm 24mm;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      line-height: 1.45;
+    }
+
+    .doc-heading-center {
+      text-align: center;
+      font-weight: bold;
+      font-size: 11pt;
+      text-transform: uppercase;
+      margin: 4pt 0 10pt 0;
+    }
+
+    .section-label {
+      font-weight: bold;
+      margin: 8pt 0 4pt 0;
+      font-size: 10.5pt;
+    }
+
+    table.id-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      margin-bottom: 8pt;
+      font-size: 10pt;
+    }
+
+    table.id-table td {
+      border: 1px solid #000000;
+      padding: 3.5pt 6pt;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    table.data-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      margin-bottom: 8pt;
+      font-size: 9.8pt;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      border: 1px solid #000000;
+      padding: 4.5pt 6pt;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+
+    table.data-table th {
+      background: #f1f5f9;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .penilaian-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      line-height: 1.35;
+    }
+
+    .logo-only-header {
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      margin-bottom: 10pt;
+    }
+
+    .logo-only-header img {
+      max-height: 54pt;
+      max-width: 180pt;
+      object-fit: contain;
+    }
+
+    table.report-meta {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 8pt;
+      font-size: 11pt;
+      line-height: 1.45;
+    }
+
+    table.report-meta td {
+      vertical-align: top;
+      padding: 2pt 0;
+    }
+
+    .kesimpulan-list {
+      margin: 4pt 0 10pt 0;
+      padding-left: 18pt;
+      font-size: 11pt;
+      line-height: 1.45;
+    }
+
+    .kesimpulan-list li {
+      text-align: justify;
+      margin-bottom: 4pt;
+    }
+
+    .sign-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      margin-top: 10pt;
+      font-size: 10.5pt;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .sign-table td {
+      width: 50%;
+      vertical-align: top;
+      text-align: center;
+      padding: 2pt 6pt;
+    }
+
+    .sign-space {
+      height: 44pt;
+    }
+
+    .sign-name {
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .doc-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12pt;
+      margin-top: 10pt;
+    }
+
+    .doc-photo-card {
+      border: 1px solid #000000;
+      padding: 6pt;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .doc-photo-card img {
+      width: 100%;
+      height: 155pt;
+      object-fit: cover;
+      display: block;
+    }
+
+    .doc-photo-caption {
+      font-size: 10pt;
+      margin-top: 5pt;
+    }
+
+    /* Margin tetap dipertahankan agar tanda tangan & seluruh bagian tidak terpotong */
+    @page {
+      size: A4 portrait;
+      margin: 18mm 22mm 18mm 22mm;
+    }
+
+    @page landscapeSheet {
+      size: A4 landscape;
+      margin: 15mm 18mm 15mm 18mm;
+    }
+
+    @page portraitSheet {
+      size: A4 portrait;
+      margin: 18mm 22mm 18mm 22mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        overflow: visible !important;
+      }
+
+      .app-header,
+      .panel {
+        display: none !important;
+      }
+
+      .workspace {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+        overflow: visible !important;
+      }
+
+      .preview-area {
+        display: block !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        overflow: visible !important;
+      }
+
+      .doc-page-landscape {
+        page: landscapeSheet;
+        width: 100% !important;
+        min-height: auto !important;
+        height: auto !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: always;
+        break-after: page;
+        overflow: visible !important;
+      }
+
+      .doc-page-portrait {
+        page: portraitSheet;
+        width: 100% !important;
+        min-height: auto !important;
+        height: auto !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
+      .page-break-before {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div>
+      <h1>Generator Laporan Kinerja Harian (LKH) WFH</h1>
+      <span>Margin Tetap Terjaga • Judul Tugas = Output Kerja • Kesimpulan Otomatis dari Output Kerja</span>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="btn btn-light" onclick="generateConclusionFromOutput()">Perbarui Kesimpulan Otomatis</button>
+      <button type="button" class="btn btn-white" onclick="exportWordClean()">Unduh Word (.doc)</button>
+      <button type="button" class="btn btn-white" onclick="printCleanPdf()">Unduh / Cetak PDF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <!-- Panel Input Kiri -->
+    <aside class="panel">
+
+      <!-- 1. Identitas & Logo -->
+      <div class="card-box">
+        <h2>1. Identitas Pegawai & Logo</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inNama">Nama Lengkap & Gelar</label>
+            <input type="text" id="inNama" value="Kasisnawati, S.H" oninput="renderPreview()" />
+          </div>
+          <div class="form-group">
+            <label for="inNip">NIP</label>
+            <input type="text" id="inNip" value="199505082024212041" oninput="renderPreview()" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inJabatan">Jabatan (Formulir Penilaian)</label>
+          <input type="text" id="inJabatan" value="Penata Kelola Pengawas Pemilihan Umum Ahli Pertama" oninput="renderPreview()" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inJabatanLaporan">Jabatan (Halaman Laporan)</label>
+            <input type="text" id="inJabatanLaporan" value="Staf Sekretariat" oninput="renderPreview()" />
+          </div>
+          <div class="form-group">
+            <label for="inUnit">Unit Kerja / Instansi</label>
+            <input type="text" id="inUnit" value="Bawaslu Kabupaten Belitung" oninput="renderPreview()" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inAtasan">Atasan Langsung</label>
+            <input type="text" id="inAtasan" value="Zainal Muttaqin, S.Sos" oninput="renderPreview()" />
+          </div>
+          <div class="form-group">
+            <label for="inJabatanAtasan">Jabatan Penandatangan</label>
+            <input type="text" id="inJabatanAtasan" value="Koordinator Sekretariat," oninput="renderPreview()" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inKota">Kota Penandatangan</label>
+            <input type="text" id="inKota" value="Tanjungpandan" oninput="renderPreview()" />
+          </div>
+          <div class="form-group">
+            <label for="inLogo">Logo Instansi (Opsional)</label>
+            <input type="file" id="inLogo" accept="image/*" onchange="handleLogoChange(event)" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inDasar">Dasar Pelaksanaan WFH</label>
+          <textarea id="inDasar" rows="2" oninput="renderPreview()">Surat Edaran Ketua Badan Pengawas Pemilihan Umum Republik Indonesia Nomor: 17 Tahun 2026 tanggal 11 Juni 2026 Tentang Pelaksanaan Tugas Kedinasan Bagi Pegawai Aparatur Sipil Negara Dilingkungan Sekretariat Jenderal Bawaslu/ Sekretariat Bawaslu/Panwaslih Kabupaten/Kota.</textarea>
+        </div>
+      </div>
+
+      <!-- 2. Tanggal, Judul Tugas / Output Kerja, RHK & Link Bukti -->
+      <div class="card-box">
+        <h2>2. Tanggal, Tugas / Output Kerja & RHK</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inTanggal">Tanggal Pelaporan WFH</label>
+            <input type="date" id="inTanggal" value="2026-11-27" onchange="renderPreview()" />
+          </div>
+          <div class="form-group">
+            <label for="inPenilaian">Penilaian Atasan</label>
+            <select id="inPenilaian" onchange="renderPreview()">
+              <option value="1" selected>1. Sangat Baik</option>
+              <option value="2">2. Baik</option>
+              <option value="3">3. Butuh Perbaikan</option>
+              <option value="4">4. Kurang</option>
+              <option value="5">5. Sangat Kurang</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inJenisKegiatan">Judul Tugas / Jenis Kegiatan WFH (= Output Kerja)</label>
+          <textarea id="inJenisKegiatan" rows="2" oninput="syncTaskAndOutput('task')">Membuat Laporan Kegiatan Konsolidasi Demokrasi melalui Link Rekap Bawaslu Provinsi Kep. Bangka Belitung</textarea>
+          <div class="hint">Otomatis disamakan dengan Output Kerja dan menyusun poin Kesimpulan.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="inOutput">Output Kerja (= Judul Tugas / Jenis Kegiatan WFH)</label>
+          <textarea id="inOutput" rows="2" oninput="syncTaskAndOutput('output')">Membuat Laporan Kegiatan Konsolidasi Demokrasi melalui Link Rekap Bawaslu Provinsi Kep. Bangka Belitung</textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="inRhk">Rencana Hasil Kerja (RHK — Manual & Tersimpan Otomatis)</label>
+          <textarea id="inRhk" rows="3" oninput="saveCurrentRhkToStorage(); renderPreview();">Tersedianya Instrumen Data dan Pelaksanaan Kegiatan Pencegahan, Partisipasi Masyarakat, Hubungan Masyarakat, Hubungan Antar Lembaga dan Hukum di lingkungan Bawaslu Kabupaten Belitung</textarea>
+          <div class="rhk-row-actions">
+            <select id="savedRhkSelect" onchange="applySavedRhk(this.value)">
+              <option value="">-- Pilih RHK Tersimpan --</option>
+            </select>
+            <button type="button" class="btn btn-outline" style="padding:5px 8px; font-size:0.75rem;" onclick="deleteSelectedRhk()">Hapus</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inLinkBukti">Link Bukti Dukung / Tautan Dokumentasi (Manual)</label>
+          <input type="url" id="inLinkBukti" value="https://drive.google.com/drive/folders/1moxbS4nipt7St116-W2IROmmi6B_CTjw?usp=drive_link" oninput="renderPreview()" />
+        </div>
+      </div>
+
+      <!-- 3. Rincian Kerja Harian & Kesimpulan Otomatis -->
+      <div class="card-box">
+        <h2>3. Rincian Kerja Harian & Kesimpulan</h2>
+        <div class="form-group">
+          <label for="inRincianKerja">Rincian Kerja Harian (Manual)</label>
+          <textarea id="inRincianKerja" rows="3" oninput="renderPreview()">Melaksanakan Kegiatan Pengawasan, Pencegahan, Partisipasi Masyarakat, Hubungan Masyarakat, Hubungan Antar Lembaga dan Hukum di Website dan Media Sosial Resmi Bawaslu Kabupaten Belitung</textarea>
+        </div>
+        <div class="form-group">
+          <label for="inKesimpulanPoints">V. Kesimpulan (Otomatis dari Output Kerja — Dapat Diedit)</label>
+          <textarea id="inKesimpulanPoints" rows="6" oninput="renderPreview()"></textarea>
+        </div>
+      </div>
+
+      <!-- 4. Dokumentasi Kegiatan (Minimal 3 Foto) -->
+      <div class="card-box">
+        <h2>4. Dokumentasi Kegiatan (Halaman Terpisah • Min. 3 Foto)</h2>
+        <div class="form-group">
+          <label for="inPhotos">Unggah Foto Dokumentasi (Minimal 3 Foto, Maks. 6 Foto)</label>
+          <input type="file" id="inPhotos" accept="image/*" multiple onchange="handlePhotosChange(event)" />
+          <div id="photoCountHint" class="hint">Terunggah 0 foto (minimal 3 foto, maksimal 6 foto).</div>
+        </div>
+        <div id="photoAdminList" class="photo-list-admin"></div>
+      </div>
+
+    </aside>
+
+    <!-- Panel Pratinjau Dokumen -->
+    <section class="preview-area">
+
+      <!-- HALAMAN 1: LANDSCAPE -->
+      <div id="pageInstrument" class="doc-page-landscape">
+        <div class="doc-heading-center">
+          INSTRUMEN LAPORAN KINERJA HARIAN PEGAWAI YANG MELAKSANAKAN<br />WORK FROM HOME (WFH)
+        </div>
+
+        <div class="section-label">A. Identitas Pegawai</div>
+        <table class="id-table">
+          <colgroup>
+            <col style="width: 22%;" />
+            <col style="width: 78%;" />
+          </colgroup>
+          <tr>
+            <td>Nama</td>
+            <td id="outNama"></td>
+          </tr>
+          <tr>
+            <td>NIP</td>
+            <td id="outNip"></td>
+          </tr>
+          <tr>
+            <td>Jabatan</td>
+            <td id="outJabatan"></td>
+          </tr>
+          <tr>
+            <td>Unit Kerja</td>
+            <td id="outUnit"></td>
+          </tr>
+          <tr>
+            <td>Atasan Langsung</td>
+            <td id="outAtasan"></td>
+          </tr>
+        </table>
+
+        <div class="section-label">B. Hasil Kerja</div>
+        <table class="data-table">
+          <colgroup>
+            <col style="width: 4%;" />
+            <col style="width: 22%;" />
+            <col style="width: 22%;" />
+            <col style="width: 19%;" />
+            <col style="width: 13%;" />
+            <col style="width: 20%;" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Rencana Hasil Kerja</th>
+              <th>Rincian Kerja Harian</th>
+              <th>Output</th>
+              <th>Tanggal Pelaporan</th>
+              <th>Tautan/Dokumentasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align:center;">1</td>
+              <td id="outRhk"></td>
+              <td id="outRincianKerja"></td>
+              <td id="outOutput"></td>
+              <td id="outTanggalPendek" style="text-align:center;"></td>
+              <td id="outLinkBukti" style="word-break:break-all;"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="section-label">C. PENGENDALIAN KINERJA (VERIFIKASI/PENILAIAN ATASAN LANGSUNG)</div>
+        <table class="data-table">
+          <colgroup>
+            <col style="width: 4%;" />
+            <col style="width: 38%;" />
+            <col style="width: 58%;" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Uraian</th>
+              <th>Penilaian</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align:center;">1.</td>
+              <td>Penilaian terhadap kinerja harian pegawai</td>
+              <td id="outPenilaianOptions"></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">2.</td>
+              <td>Rekomendasi/Tindak Lanjut</td>
+              <td>&nbsp;</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="sign-table">
+          <tr>
+            <td></td>
+            <td>
+              <div id="outKotaTanggal1"></div>
+              <div id="outJabatanAtasan1"></div>
+              <div class="sign-space"></div>
+              <div class="sign-name" id="outAtasanSign"></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- HALAMAN 2: PORTRAIT -->
+      <div id="pageDailyReport" class="doc-page-portrait page-break-before">
+        <div class="logo-only-header">
+          <img id="outLogoImg" alt="Logo Bawaslu" />
+        </div>
+
+        <div class="doc-heading-center" style="margin-bottom:14pt;">
+          LAPORAN KINERJA HARIAN<br />WORK FROM HOME (WFH)
+        </div>
+
+        <table class="report-meta">
+          <tr>
+            <td style="width:30%; font-weight:bold;">Dasar Pelaksanaan</td>
+            <td style="width:3%; text-align:center;">:</td>
+            <td style="text-align:justify;" id="outDasar"></td>
+          </tr>
+          <tr>
+            <td style="font-weight:bold;" colspan="3">III. Pelaksana :</td>
+          </tr>
+          <tr>
+            <td style="padding-left:18pt;">Nama</td>
+            <td style="text-align:center;">:</td>
+            <td id="outNamaPelaksana"></td>
+          </tr>
+          <tr>
+            <td style="padding-left:18pt;">Instansi</td>
+            <td style="text-align:center;">:</td>
+            <td id="outInstansiPelaksana"></td>
+          </tr>
+          <tr>
+            <td style="padding-left:18pt;">Jabatan</td>
+            <td style="text-align:center;">:</td>
+            <td id="outJabatanPelaksana"></td>
+          </tr>
+          <tr>
+            <td style="font-weight:bold;" colspan="3">IV. Waktu dan Tempat Pelaksanaan :</td>
+          </tr>
+          <tr>
+            <td style="padding-left:18pt;">Hari/Tanggal</td>
+            <td style="text-align:center;">:</td>
+            <td id="outHariTanggalPanjang"></td>
+          </tr>
+          <tr>
+            <td style="padding-left:18pt;">Tugas</td>
+            <td style="text-align:center;">:</td>
+            <td style="text-align:justify;" id="outTugas"></td>
+          </tr>
+          <tr>
+            <td style="font-weight:bold;" colspan="3">V. Kesimpulan :</td>
+          </tr>
+        </table>
+
+        <div style="font-size:11pt; text-align:justify;">
+          Adapun hasil kinerja harian pada waktu dan tempat pelaksanaan tersebut di atas, di antaranya sebagai berikut:
+        </div>
+        <ol id="outKesimpulanList" class="kesimpulan-list"></ol>
+
+        <div style="font-size:11pt; margin-top:8pt;">
+          Demikian laporan ini dibuat sebagaimana mestinya.
+        </div>
+
+        <table class="sign-table">
+          <tr>
+            <td></td>
+            <td>
+              <div id="outKotaTanggal2"></div>
+              <div>Pelaksana,</div>
+              <div class="sign-space"></div>
+              <div class="sign-name" id="outPelaksanaSign"></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- HALAMAN 3: PORTRAIT TERPISAH (DOKUMENTASI KEGIATAN) -->
+      <div id="pagePhotos" class="doc-page-portrait page-break-before" style="display:none;">
+        <div class="doc-heading-center">DOKUMENTASI KEGIATAN</div>
+        <div id="outPhotosGrid" class="doc-photos-grid"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    const RHK_STORAGE_KEY = 'lkh_wfh_saved_rhk_v5';
+    const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jum\'at', 'Sabtu'];
+    const BULAN = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    const DEFAULT_BAWASLU_LOGO = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="210" height="62" viewBox="0 0 210 62">
+        <rect x="2" y="4" width="52" height="52" rx="8" fill="#991b1b"/>
+        <polygon points="28,11 45,30 28,49 11,30" fill="#f59e0b"/>
+        <circle cx="28" cy="30" r="8" fill="#ffffff"/>
+        <text x="62" y="29" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#991b1b">BAWASLU</text>
+        <text x="62" y="42" font-family="Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#1e293b">BADAN PENGAWAS PEMILIHAN UMUM</text>
+        <text x="62" y="53" font-family="Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#1e293b">KABUPATEN BELITUNG</text>
+      </svg>
+    `);
+
+    let logoDataUrl = DEFAULT_BAWASLU_LOGO;
+    let photoItems = [];
+
+    function parseDateParts(isoStr) {
+      if (!isoStr) return null;
+      const [y, m, d] = isoStr.split('-').map(Number);
+      if (!y || !m || !d) return null;
+      const dt = new Date(y, m - 1, d);
+      if (isNaN(dt.getTime())) return null;
+      return {
+        year: y,
+        monthIndex: m - 1,
+        day: d,
+        dayName: HARI[dt.getDay()],
+        monthName: BULAN[m - 1]
+      };
+    }
+
+    function formatShortDate(isoStr) {
+      const p = parseDateParts(isoStr);
+      if (!p) return '-';
+      return `${p.day} ${p.monthName} ${p.year}`;
+    }
+
+    function formatLongDate(isoStr) {
+      const p = parseDateParts(isoStr);
+      if (!p) return '-';
+      return `${p.dayName}, ${p.day} ${p.monthName} ${p.year}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getSavedRhks() {
+      try {
+        const raw = localStorage.getItem(RHK_STORAGE_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCurrentRhkToStorage() {
+      const rhkVal = document.getElementById('inRhk').value.trim();
+      if (!rhkVal) return;
+      const list = getSavedRhks();
+      if (!list.includes(rhkVal)) {
+        list.unshift(rhkVal);
+        localStorage.setItem(RHK_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+        refreshRhkDropdown();
+      }
+    }
+
+    function refreshRhkDropdown() {
+      const select = document.getElementById('savedRhkSelect');
+      const list = getSavedRhks();
+      const currentVal = document.getElementById('inRhk').value.trim();
+      select.innerHTML = '<option value="">-- Pilih RHK Tersimpan --</option>';
+      list.forEach((item) => {
+        const opt = document.createElement('option');
+        opt.value = item;
+        opt.textContent = item.length > 65 ? item.slice(0, 65) + '...' : item;
+        if (item === currentVal) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function applySavedRhk(val) {
+      if (!val) return;
+      document.getElementById('inRhk').value = val;
+      saveCurrentRhkToStorage();
+      renderPreview();
+    }
+
+    function deleteSelectedRhk() {
+      const select = document.getElementById('savedRhkSelect');
+      const target = select.value;
+      if (!target) return;
+      const filtered = getSavedRhks().filter(item => item !== target);
+      localStorage.setItem(RHK_STORAGE_KEY, JSON.stringify(filtered));
+      refreshRhkDropdown();
+    }
+
+    function syncTaskAndOutput(source) {
+      const taskEl = document.getElementById('inJenisKegiatan');
+      const outputEl = document.getElementById('inOutput');
+
+      if (source === 'task') {
+        outputEl.value = taskEl.value;
+      } else {
+        taskEl.value = outputEl.value;
+      }
+
+      generateConclusionFromOutput();
+    }
+
+    function generateConclusionFromOutput() {
+      const outputText = document.getElementById('inOutput').value.trim();
+      const unitKerja = document.getElementById('inUnit').value.trim() || 'Bawaslu Kabupaten Belitung';
+      const cleanOutput = outputText.replace(/\.$/, '') || 'pelaksanaan tugas kedinasan WFH';
+
+      const points = [
+        `Mengumpulkan data, bahan, dan informasi pendukung yang diperlukan dalam rangka ${cleanOutput} pada ${unitKerja}.`,
+        `Melakukan pemetaan dan klasifikasi data terkait ${cleanOutput} berdasarkan waktu pelaksanaan, substansi, pihak yang terlibat, serta capaian kegiatan.`,
+        `Menyiapkan dokumen pendukung berupa bahan laporan, catatan kegiatan, notulen, daftar hadir, dokumentasi foto, dan bukti pelaksanaan lainnya.`,
+        `Melaksanakan penyusunan serta penginputan ${cleanOutput} secara sistematis, runtut, dan terstruktur.`,
+        `Menyajikan uraian pelaksanaan kegiatan yang memuat latar belakang, tujuan, pokok pembahasan, hasil kegiatan, serta tindak lanjut yang diperlukan.`,
+        `Memastikan seluruh informasi dan data pada ${cleanOutput} sesuai dengan fakta pelaksanaan kegiatan dan dokumen pendukung yang tersedia.`,
+        `Melakukan verifikasi terhadap kelengkapan dan keakuratan data sebelum ${cleanOutput} disampaikan atau diunggah ke tautan pelaporan.`,
+        `Melengkapi bukti dukung dan melakukan penyempurnaan apabila terdapat bagian informasi yang belum lengkap atau memerlukan penyesuaian.`,
+        `Melakukan pengecekan akhir untuk memastikan ${cleanOutput} telah tersusun rapi sesuai format dan ketentuan yang berlaku.`,
+        `Mengarsipkan hasil ${cleanOutput} beserta dokumen pendukungnya sebagai bahan monitoring, evaluasi, dan pertanggungjawaban kinerja harian.`
+      ];
+
+      document.getElementById('inKesimpulanPoints').value = points.join('\n');
+      renderPreview();
+    }
+
+    function handleLogoChange(event) {
+      const file = event.target.files[0];
+      if (!file) {
+        logoDataUrl = DEFAULT_BAWASLU_LOGO;
+        renderPreview();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        logoDataUrl = e.target.result;
+        renderPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handlePhotosChange(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      const availableSlots = 6 - photoItems.length;
+      if (availableSlots <= 0) {
+        alert('Maksimal 6 foto dokumentasi.');
+        event.target.value = '';
+        return;
+      }
+
+      const selected = files.slice(0, availableSlots);
+      Promise.all(
+        selected.map((file) => new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (e) => resolve({
+            src: e.target.result,
+            caption: file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ')
+          });
+          reader.readAsDataURL(file);
+        }))
+      ).then((loaded) => {
+        photoItems = photoItems.concat(loaded);
+        renderPhotoAdminList();
+        renderPreview();
+        event.target.value = '';
+      });
+    }
+
+    function renderPhotoAdminList() {
+      const container = document.getElementById('photoAdminList');
+      const hintEl = document.getElementById('photoCountHint');
+      hintEl.textContent = `Terunggah ${photoItems.length} foto (minimal 3 foto, maksimal 6 foto).`;
+
+      container.innerHTML = photoItems.map((item, idx) => `
+        <div class="photo-admin-item">
+          <img src="${item.src}" alt="Foto ${idx + 1}" />
+          <input type="text" value="${escapeHtml(item.caption)}" placeholder="Keterangan foto ${idx + 1}" oninput="updatePhotoCaption(${idx}, this.value)" />
+          <button type="button" class="btn btn-danger" onclick="removePhotoItem(${idx})">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    function updatePhotoCaption(idx, val) {
+      photoItems[idx].caption = val;
+      renderPreview();
+    }
+
+    function removePhotoItem(idx) {
+      photoItems.splice(idx, 1);
+      renderPhotoAdminList();
+      renderPreview();
+    }
+
+    function buildAssessmentListHtml(selectedVal) {
+      const options = [
+        '1. Sangat Baik',
+        '2. Baik',
+        '3. Butuh Perbaikan',
+        '4. Kurang',
+        '5. Sangat Kurang'
+      ];
+      return `<ul class="penilaian-list">` + options.map((opt, idx) => {
+        const num = String(idx + 1);
+        const check = selectedVal === num ? ' &nbsp;<b>&#10003;</b>' : '';
+        return `<li>${opt}${check}</li>`;
+      }).join('') + `</ul>`;
+    }
+
+    function renderPreview() {
+      const nama = document.getElementById('inNama').value.trim();
+      const nip = document.getElementById('inNip').value.trim();
+      const jabatan = document.getElementById('inJabatan').value.trim();
+      const jabatanLaporan = document.getElementById('inJabatanLaporan').value.trim();
+      const unit = document.getElementById('inUnit').value.trim();
+      const atasan = document.getElementById('inAtasan').value.trim();
+      const jabatanAtasan = document.getElementById('inJabatanAtasan').value.trim();
+      const kota = document.getElementById('inKota').value.trim() || 'Tanjungpandan';
+      const dasar = document.getElementById('inDasar').value.trim();
+      const tglIso = document.getElementById('inTanggal').value;
+      const judulTugas = document.getElementById('inJenisKegiatan').value.trim();
+      const output = document.getElementById('inOutput').value.trim();
+      const rhk = document.getElementById('inRhk').value.trim();
+      const linkBukti = document.getElementById('inLinkBukti').value.trim();
+      const penilaian = document.getElementById('inPenilaian').value;
+      const rincianKerja = document.getElementById('inRincianKerja').value.trim();
+
+      const tglShort = formatShortDate(tglIso);
+      const tglLong = formatLongDate(tglIso);
+      const kotaTanggal = `${kota}, ${tglShort}`;
+
+      document.getElementById('outNama').textContent = nama;
+      document.getElementById('outNip').textContent = nip;
+      document.getElementById('outJabatan').textContent = jabatan;
+      document.getElementById('outUnit').textContent = unit;
+      document.getElementById('outAtasan').textContent = atasan;
+
+      document.getElementById('outRhk').textContent = rhk;
+      document.getElementById('outRincianKerja').textContent = rincianKerja;
+      document.getElementById('outOutput').textContent = output;
+      document.getElementById('outTanggalPendek').textContent = tglShort;
+
+      const linkEl = document.getElementById('outLinkBukti');
+      if (linkBukti) {
+        linkEl.innerHTML = `<a href="${escapeHtml(linkBukti)}" target="_blank" style="color:#000000; text-decoration:underline;">${escapeHtml(linkBukti)}</a>`;
+      } else {
+        linkEl.textContent = '';
+      }
+
+      document.getElementById('outPenilaianOptions').innerHTML = buildAssessmentListHtml(penilaian);
+      document.getElementById('outKotaTanggal1').textContent = kotaTanggal;
+      document.getElementById('outJabatanAtasan1').textContent = jabatanAtasan;
+      document.getElementById('outAtasanSign').textContent = atasan;
+
+      document.getElementById('outLogoImg').src = logoDataUrl;
+      document.getElementById('outDasar').textContent = dasar;
+      document.getElementById('outNamaPelaksana').textContent = nama.replace(/,\s*S\.H$/i, '').toUpperCase();
+      document.getElementById('outInstansiPelaksana').textContent = unit;
+      document.getElementById('outJabatanPelaksana').textContent = jabatanLaporan;
+      document.getElementById('outHariTanggalPanjang').textContent = tglLong;
+      document.getElementById('outTugas').textContent = judulTugas;
+
+      const rawLines = document.getElementById('inKesimpulanPoints').value
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      document.getElementById('outKesimpulanList').innerHTML =
+        rawLines.map(line => `<li>${escapeHtml(line)}</li>`).join('');
+
+      document.getElementById('outKotaTanggal2').textContent = kotaTanggal;
+      document.getElementById('outPelaksanaSign').textContent = nama.replace(/,\s*S\.H$/i, '').toUpperCase();
+
+      const photoPageEl = document.getElementById('pagePhotos');
+      const photoGridEl = document.getElementById('outPhotosGrid');
+      if (photoItems.length > 0) {
+        photoPageEl.style.display = 'block';
+        photoGridEl.innerHTML = photoItems.map((p) => `
+          <div class="doc-photo-card">
+            <img src="${p.src}" alt="Dokumentasi" />
+            <div class="doc-photo-caption">${escapeHtml(p.caption)}</div>
+          </div>
+        `).join('');
+      } else {
+        photoPageEl.style.display = 'none';
+        photoGridEl.innerHTML = '';
+      }
+    }
+
+    function printCleanPdf() {
+      const prevTitle = document.title;
+      document.title = '';
+      window.print();
+      setTimeout(() => {
+        document.title = prevTitle;
+      }, 300);
+    }
+
+    function exportWordClean() {
+      const sec1Html = document.getElementById('pageInstrument').innerHTML;
+      const sec2Html = document.getElementById('pageDailyReport').innerHTML;
+      const hasPhotos = photoItems.length > 0;
+
+      let sec3Html = '';
+      if (hasPhotos) {
+        const rows = [];
+        for (let i = 0; i < photoItems.length; i += 2) {
+          const left = photoItems[i];
+          const right = photoItems[i + 1];
+          rows.push(`
+            <tr>
+              <td style="width:50%; border:1px solid #000000; padding:6pt; text-align:center; vertical-align:top;">
+                <img src="${left.src}" style="width:100%; max-height:150pt; object-fit:cover;" />
+                ${left.caption ? `<div style="font-size:10pt; margin-top:4pt;">${escapeHtml(left.caption)}</div>` : ''}
+              </td>
+              <td style="width:50%; ${right ? 'border:1px solid #000000;' : ''} padding:6pt; text-align:center; vertical-align:top;">
+                ${right ? `<img src="${right.src}" style="width:100%; max-height:150pt; object-fit:cover;" />${right.caption ? `<div style="font-size:10pt; margin-top:4pt;">${escapeHtml(right.caption)}</div>` : ''}` : '&nbsp;'}
+              </td>
+            </tr>
+          `);
+        }
+        sec3Html = `
+          <div class="doc-heading-center">DOKUMENTASI KEGIATAN</div>
+          <table style="width:100%; border-collapse:separate; border-spacing:8pt;">
+            ${rows.join('')}
+          </table>
+        `;
+      }
+
+      const wordHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <style>
+            @page LandscapeSection {
+              size: 297mm 210mm;
+              mso-page-orientation: landscape;
+              margin: 15mm 18mm 15mm 18mm;
+              mso-header-margin: 0mm;
+              mso-footer-margin: 0mm;
+            }
+            @page PortraitSection {
+              size: 210mm 297mm;
+              mso-page-orientation: portrait;
+              margin: 18mm 22mm 18mm 22mm;
+              mso-header-margin: 0mm;
+              mso-footer-margin: 0mm;
+            }
+            div.LandscapeSection { page: LandscapeSection; }
+            div.PortraitSection { page: PortraitSection; }
+
+            body {
+              font-family: Arial, sans-serif;
+              font-size: 11pt;
+              color: #000000;
+            }
+            .doc-heading-center {
+              text-align: center;
+              font-weight: bold;
+              font-size: 11pt;
+              text-transform: uppercase;
+              margin: 4pt 0 10pt 0;
+            }
+            .section-label {
+              font-weight: bold;
+              margin: 8pt 0 4pt 0;
+              font-size: 10.5pt;
+            }
+            table.id-table {
+              width: 100%;
+              border-collapse: collapse;
+              margin-bottom: 8pt;
+              font-size: 10pt;
+            }
+            table.id-table td {
+              border: 1px solid #000000;
+              padding: 3.5pt 6pt;
+            }
+            table.data-table {
+              width: 100%;
+              border-collapse: collapse;
+              margin-bottom: 8pt;
+              font-size: 9.8pt;
+            }
+            table.data-table th,
+            table.data-table td {
+              border: 1px solid #000000;
+              padding: 4.5pt 6pt;
+              vertical-align: top;
+            }
+            table.data-table th {
+              background-color: #f1f5f9;
+              font-weight: bold;
+              text-align: center;
+            }
+            .penilaian-list {
+              margin: 0;
+              padding: 0;
+              list-style: none;
+            }
+            .logo-only-header {
+              text-align: left;
+              margin-bottom: 10pt;
+            }
+            .logo-only-header img {
+              max-height: 54pt;
+              width: auto;
+            }
+            table.report-meta {
+              width: 100%;
+              border-collapse: collapse;
+              margin-bottom: 8pt;
+              font-size: 11pt;
+            }
+            table.report-meta td {
+              vertical-align: top;
+              padding: 2pt 0;
+            }
+            .kesimpulan-list {
+              margin: 4pt 0 10pt 0;
+              padding-left: 18pt;
+              font-size: 11pt;
+            }
+            .kesimpulan-list li {
+              text-align: justify;
+              margin-bottom: 4pt;
+            }
+            .sign-table {
+              width: 100%;
+              border-collapse: collapse;
+              margin-top: 10pt;
+              font-size: 10.5pt;
+            }
+            .sign-table td {
+              width: 50%;
+              text-align: center;
+              vertical-align: top;
+            }
+            .sign-space { height: 44pt; }
+            .sign-name { font-weight: bold; text-decoration: underline; }
+          </style>
+        </head>
+        <body>
+          <div class="LandscapeSection">
+            ${sec1Html}
+          </div>
+          <br clear="all" style="page-break-before:always; mso-break-before:section;" />
+          <div class="PortraitSection">
+            ${sec2Html}
+            ${hasPhotos ? `<br clear="all" style="page-break-before:always; mso-break-before:page;" />${sec3Html}` : ''}
+          </div>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const tgl = document.getElementById('inTanggal').value || 'WFH';
+      a.download = `LKH_WFH_${tgl}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      saveCurrentRhkToStorage();
+      refreshRhkDropdown();
+      renderPhotoAdminList();
+      generateConclusionFromOutput();
+    });
+  </script>
+</body>
+</html>
